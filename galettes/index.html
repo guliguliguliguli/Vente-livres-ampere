@@ -73,7 +73,7 @@ section.card>h2{font-size:1.3rem;margin-bottom:4px}
 .f{display:block;margin:10px 0 0}
 .f span{display:block;font-weight:700;margin-bottom:4px}
 .f small{color:var(--muted);font-weight:400}
-.f input{width:100%;border:2px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.f textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:12px;background:#fff;font:inherit;resize:vertical;min-height:84px}.f textarea:focus{border-color:var(--accent);outline:none}.f input{width:100%;border:2px solid var(--line);border-radius:12px;padding:12px;background:#fff}
 .f input:focus{border-color:var(--accent);outline:none}
 .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
 .bad{border-color:var(--err)!important}
@@ -216,6 +216,7 @@ function render() {
     <label class="f"><span>Nom pour le retrait <small>(obligatoire)</small></span><input id="nom" autocomplete="name" maxlength="80" placeholder="Prénom Nom"></label>
     <label class="f"><span>Téléphone <small>(facultatif, au cas où)</small></span><input id="tel" type="tel" autocomplete="tel" maxlength="30"></label>
     <label class="f"><span>Email <small>(facultatif)</small></span><input id="email" type="email" autocomplete="email" maxlength="120"></label>
+    <label class="f"><span>Un commentaire ? <small>(facultatif)</small></span><textarea id="rem" maxlength="300" placeholder="Une deuxième fève, une demande particulière…"></textarea></label>
     <div class="hp" aria-hidden="true"><label>Site <input id="site" tabindex="-1" autocomplete="off"></label></div>
     <div class="msg" id="m3" role="alert"></div></section>`;
   bar.hidden = false;
@@ -258,7 +259,7 @@ $('#send').addEventListener('click', async () => {
   CID = CID || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2));
   const btn = $('#send'); btn.disabled = true; btn.textContent = 'Envoi…';
   try {
-    const r = await fetch(API, { method: 'POST', body: JSON.stringify({ ...v, tel: $('#tel').value, email: $('#email').value, site: $('#site').value, qte: QTY, cid: CID }) });
+    const r = await fetch(API, { method: 'POST', body: JSON.stringify({ ...v, tel: $('#tel').value, email: $('#email').value, remarque: $('#rem').value, site: $('#site').value, qte: QTY, cid: CID }) });
     const j = await r.json();
     if (!j.ok) {
       const m = { cloture: 'Les commandes sont closes.', nom: 'Indiquez le nom pour le retrait.', retrait: 'Ce créneau n\'est plus disponible, merci d\'en choisir un autre.', vide: 'Ajoutez au moins une galette.' }[j.erreur] || 'Un problème est survenu, merci de réessayer dans un instant.';
@@ -298,10 +299,10 @@ function confirmPage(j) {
       <li class="key"><div><b>Saisissez le montant exact : ${tot}.</b> C'est le total de votre commande, rien de plus.</div></li>
       <li class="key"><div><b>Laissez un message</b> avec votre numéro de commande <b>${esc(j.numero)}</b>, pour que nous retrouvions votre paiement. Cochez « adresser mon message à l'organisateur uniquement ».</div></li>
       <li><div><b>Remplissez vos informations</b> (nom, prénom, email, date de naissance : OnParticipe les demande à tous les payeurs), acceptez les CGU puis cliquez sur « Participer ».</div></li>
-      <li class="key"><div><b>Avant de payer, mettez la participation au fonctionnement d'OnParticipe à 0 €.</b> La plateforme en ajoute une par défaut, mais elle est facultative.</div></li>
+      <li class="key"><div><b>Avant de payer, mettez la participation aux frais de fonctionnement à 0 €.</b> OnParticipe en ajoute une par défaut, mais elle est facultative : vous pouvez la mettre à zéro.</div></li>
       <li><div><b>Payez par carte</b>, puis attendez l'email de confirmation avant de fermer les pages.</div></li>
     </ol>
-    <div class="note">💡 <b>Cette participation ne va pas à l'école.</b> Elle revient uniquement à OnParticipe : l'association des parents d'élèves n'en touche rien. Vous pouvez la mettre à 0 € sans que cela change quoi que ce soit pour votre commande.</div>
+    <div class="note">💡 <b>La plateforme ajoute par défaut une participation aux frais de fonctionnement.</b> Elle est facultative (vous pouvez la mettre à 0 €) et l'association des parents d'élèves ne touche rien sur ces frais : ils reviennent uniquement à OnParticipe.</div>
   </section>
   <section class="card center"><p style="margin:0">Retrait à <b>Unorthodox Bakery</b>, 169 avenue de Wagram (Paris 17e), sur présentation de votre nom ou de votre numéro de commande.</p><p style="margin:12px 0 0"><a class="map" href='https://www.google.com/maps/search/?api=1&amp;query=Unorthodox+Bakery+169+avenue+de+Wagram+75017+Paris' target="_blank" rel="noopener">Voir sur Google Maps</a></p><p class="hint" style="margin:8px 0 0">Une question ? Écrivez-nous dans le groupe des parents.</p></section>`;
   window.scrollTo({ top: 0, behavior: 'smooth' });
