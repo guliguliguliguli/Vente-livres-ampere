@@ -215,7 +215,7 @@ function render() {
   <section class="card" id="s3"><h2><span class="step">3</span>Vos coordonnées</h2>
     <label class="f"><span>Nom pour le retrait <small>(obligatoire)</small></span><input id="nom" autocomplete="name" maxlength="80" placeholder="Prénom Nom"></label>
     <label class="f"><span>Téléphone <small>(facultatif, au cas où)</small></span><input id="tel" type="tel" autocomplete="tel" maxlength="30"></label>
-    <label class="f"><span>Email <small>(facultatif)</small></span><input id="email" type="email" autocomplete="email" maxlength="120"></label>
+    <label class="f"><span>Email <small>(obligatoire, pour recevoir la confirmation)</small></span><input id="email" type="email" autocomplete="email" maxlength="120"></label>
     <label class="f"><span>Un commentaire ? <small>(facultatif)</small></span><textarea id="rem" maxlength="300" placeholder="Une deuxième fève, une demande particulière…"></textarea></label>
     <div class="hp" aria-hidden="true"><label>Site <input id="site" tabindex="-1" autocomplete="off"></label></div>
     <div class="msg" id="m3" role="alert"></div></section>`;
@@ -249,6 +249,10 @@ function val() {
   const nom = $('#nom').value.trim();
   $('#nom').classList.toggle('bad', nom.length < 2);
   if (nom.length < 2) flag('#m3', 'Indiquez le nom pour le retrait.', '#s3');
+  const em = $('#email').value.trim();
+  const emOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em);
+  $('#email').classList.toggle('bad', !emOk);
+  if (!emOk) flag('#m3', 'Indiquez une adresse email valide : la confirmation de commande y sera envoyée.', '#email');
   if (!ok && first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
   return ok ? { nom, jour, creneau: cren } : null;
 }
@@ -262,7 +266,7 @@ $('#send').addEventListener('click', async () => {
     const r = await fetch(API, { method: 'POST', body: JSON.stringify({ ...v, tel: $('#tel').value, email: $('#email').value, remarque: $('#rem').value, site: $('#site').value, qte: QTY, cid: CID }) });
     const j = await r.json();
     if (!j.ok) {
-      const m = { cloture: 'Les commandes sont closes.', nom: 'Indiquez le nom pour le retrait.', retrait: 'Ce créneau n\'est plus disponible, merci d\'en choisir un autre.', vide: 'Ajoutez au moins une galette.' }[j.erreur] || 'Un problème est survenu, merci de réessayer dans un instant.';
+      const m = { cloture: 'Les commandes sont closes.', nom: 'Indiquez le nom pour le retrait.', email: 'Indiquez une adresse email valide.', retrait: 'Ce créneau n\'est plus disponible, merci d\'en choisir un autre.', vide: 'Ajoutez au moins une galette.' }[j.erreur] || 'Un problème est survenu, merci de réessayer dans un instant.';
       $('#m3').textContent = m; btn.disabled = false; btn.textContent = 'Commander'; return;
     }
     confirmPage(j);
@@ -285,6 +289,7 @@ function confirmPage(j) {
   <section class="card ok">
     <div class="tick" aria-hidden="true">✓</div>
     <h2>Commande enregistrée !</h2>
+    <p class="hint">Un email de confirmation vous est envoyé à <b>${esc($('#email').value.trim())}</b> (pensez à regarder dans les spams).</p>
     <p class="hint" style="margin:4px 0">Votre numéro de commande</p>
     <div class="num" id="num">${esc(j.numero)}</div>
     ${tile}<div class="recap"><b>Retrait à la boulangerie</b><ul>${lines}</ul>
