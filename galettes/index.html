@@ -24,9 +24,9 @@ button,input,select{font:inherit;color:inherit}
 
 /* hero */
 .hero{background:linear-gradient(180deg,#FCEFDC 0,#FFF8EE 100%);border-bottom:1px solid var(--line);padding:22px 0 26px;text-align:center;position:relative;overflow:hidden}
-.logos{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:14px}
-.logos img.sch{width:76px;height:76px;border-radius:50%;box-shadow:0 2px 8px rgba(42,26,16,.15)}
-.logos img.bak{height:34px;width:auto;max-width:160px}
+.logos{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:16px;flex-wrap:wrap}
+.logos img.sch{width:124px;height:124px;border-radius:50%;box-shadow:0 2px 8px rgba(42,26,16,.15)}
+.logos img.bak{height:62px;width:auto;max-width:250px}
 .logos .x{font-family:var(--f-display);font-size:1.4rem;color:var(--muted)}
 .crown{width:54px;height:36px;margin:0 auto 4px;display:block}
 .hero h1{font-size:2rem;font-weight:800}
@@ -110,6 +110,22 @@ footer{max-width:640px;margin:8px auto 0;padding:0 16px;color:var(--muted);font-
 .skel{height:120px;border-radius:18px;background:linear-gradient(90deg,#f6e9d4,#fff4e2,#f6e9d4);background-size:200% 100%;animation:sk 1.2s infinite;margin:16px 0}
 @keyframes sk{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){.skel{animation:none}}
+
+.cals{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:30em;margin:22px auto 0}
+.cal{background:#fff;border-radius:14px;box-shadow:0 4px 12px rgba(42,26,16,.16);text-align:center;position:relative;margin-top:6px}
+.cal::before,.cal::after{content:"";position:absolute;top:-6px;width:9px;height:14px;border-radius:5px;background:#2A1A10;z-index:1}
+.cal::before{left:24%}.cal::after{right:24%}
+.cal .top{background:var(--accent);color:#fff;font-family:var(--f-display);font-weight:700;letter-spacing:.1em;font-size:.78rem;padding:9px 0 3px;border-radius:14px 14px 0 0;text-transform:uppercase}
+.cal.gold .top{background:var(--gold);color:#2A1A10}
+.cal .d{font-family:var(--f-display);font-size:3rem;font-weight:800;line-height:1;padding-top:6px}
+.cal .w{font-weight:800;font-size:.9rem;text-transform:capitalize}
+.cal .s{color:var(--muted);font-size:.8rem;line-height:1.25;padding:3px 6px 11px}
+.cal .s b{color:var(--fg)}
+.cal.big{max-width:150px;margin:6px auto 12px}
+.where{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:16px auto 0;max-width:30em;font-size:.95rem;text-align:left}
+.map{display:inline-block;background:#2A1A10;color:#FFF8EE;text-decoration:none;font-weight:800;border-radius:999px;padding:8px 14px;white-space:nowrap}
+.paynote{max-width:30em;margin:10px auto 0;color:var(--muted);font-size:.93rem}
+@media(max-width:380px){.cal .d{font-size:2.4rem}.logos img.sch{width:104px;height:104px}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -119,18 +135,20 @@ footer{max-width:640px;margin:8px auto 0;padding:0 16px;color:var(--muted);font-
   <div class="wrap">
     <svg class="crown" viewBox="0 0 54 36" aria-hidden="true"><path d="M4 30 L8 8 L19 20 L27 4 L35 20 L46 8 L50 30 Z" fill="#E9A93B" stroke="#C4821B" stroke-width="2" stroke-linejoin="round"/><rect x="4" y="30" width="46" height="5" rx="2" fill="#C4821B"/><circle cx="8" cy="8" r="3" fill="#FFD84D"/><circle cx="27" cy="4" r="3" fill="#FFD84D"/><circle cx="46" cy="8" r="3" fill="#FFD84D"/></svg>
     <div class="logos">
-      <img class="sch" src="logo-ampere.png" alt="École maternelle Ampère – Paris 17e" width="76" height="76">
+      <img class="sch" src="logo-ampere.png" alt="École maternelle Ampère – Paris 17e" width="124" height="124">
       <span class="x" aria-hidden="true">×</span>
-      <img class="bak" src="https://unorthodoxbakery.com/_image?href=%2F_astro%2Flogo-ub.CNtfGIr4.png&w=1694&h=458&f=webp" alt="Unorthodox Bakery" height="34">
+      <img class="bak" src="https://unorthodoxbakery.com/_image?href=%2F_astro%2Flogo-ub.CNtfGIr4.png&w=1694&h=458&f=webp" alt="Unorthodox Bakery" height="62">
     </div>
     <h1>Galettes des rois</h1>
     <p>Précommandez vos galettes à la crème d'amande, faites par Unorthodox Bakery, et retirez-les directement à la boulangerie.</p>
     <span class="give">🎁 10 % du prix reversés à l'association des parents d'élèves</span>
-    <div class="facts">
-      <div class="fact"><span class="ic">🗓️</span><div><b>Commande jusqu'au mercredi 30 décembre</b> (minuit)</div></div>
-      <div class="fact"><span class="ic">🥐</span><div><b>Retrait à la boulangerie</b> : dimanche 3 janvier (à partir de 11h) ou lundi 4 janvier (à partir de 8h) – 169 avenue de Wagram, Paris 17e</div></div>
-      <div class="fact"><span class="ic">💳</span><div><b>Paiement en ligne</b> sur la cagnotte de l'école, juste après votre commande</div></div>
+    <div class="cals" role="list">
+      <div class="cal" role="listitem"><div class="top">Décembre</div><div class="d">30</div><div class="w">mercredi</div><div class="s"><b>Dernier jour</b> pour commander</div></div>
+      <div class="cal gold" role="listitem"><div class="top">Janvier</div><div class="d">3</div><div class="w">dimanche</div><div class="s"><b>Retrait</b><br>dès 11h</div></div>
+      <div class="cal gold" role="listitem"><div class="top">Janvier</div><div class="d">4</div><div class="w">lundi</div><div class="s"><b>Retrait</b><br>dès 8h</div></div>
     </div>
+    <div class="where"><span>📍 <b>Unorthodox Bakery</b><br>169 avenue de Wagram, Paris 17e</span><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Unorthodox+Bakery+169+avenue+de+Wagram+75017+Paris" target="_blank" rel="noopener">Voir sur Google Maps</a></div>
+    <p class="paynote">💳 Le paiement se fait en ligne sur la cagnotte de l'école, juste après votre commande.</p>
   </div>
 </header>
 
@@ -258,6 +276,8 @@ function confirmPage(j) {
   bar.hidden = true;
   const lines = CFG.produits.filter(p => QTY[p.id] > 0).map(p => `<li>${QTY[p.id]} × galette ${p.parts} parts</li>`).join('');
   const tot = eur.format(j.total);
+  const jp = String(j.jour).split(' ');
+  const tile = `<div class="cal gold big"><div class="top">${esc(jp[2] || '')}</div><div class="d">${esc(jp[1] || '')}</div><div class="w">${esc(jp[0] || '')}</div><div class="s">vers <b>${esc(j.creneau)}</b></div></div>`;
   const pay = CFG.cagnotte
     ? `<p class="center" style="margin:14px 0 0"><a class="go" href="${esc(CFG.cagnotte)}" target="_blank" rel="noopener">Payer ${tot} sur la cagnotte →</a></p>`
     : `<div class="note">Le lien de paiement arrive très bientôt : notez bien votre numéro de commande.</div>`;
@@ -267,7 +287,7 @@ function confirmPage(j) {
     <h2>Commande enregistrée !</h2>
     <p class="hint" style="margin:4px 0">Votre numéro de commande</p>
     <div class="num" id="num">${esc(j.numero)}</div>
-    <div class="recap"><b>${esc(j.jour.charAt(0).toUpperCase() + j.jour.slice(1))}</b>, vers ${esc(j.creneau)}<ul>${lines}</ul>
+    ${tile}<div class="recap"><b>Retrait à la boulangerie</b><ul>${lines}</ul>
       <div class="t"><span>Total à payer</span><span>${tot}</span></div></div>
     <p><b>Dernière étape : le paiement.</b> Votre commande sera validée une fois le paiement reçu.</p>
     ${pay}
@@ -284,7 +304,7 @@ function confirmPage(j) {
     </ol>
     <div class="note">💡 <b>Cette participation ne va pas à l'école.</b> Elle revient uniquement à OnParticipe : l'association des parents d'élèves n'en touche rien. Vous pouvez la mettre à 0 € sans que cela change quoi que ce soit pour votre commande.</div>
   </section>
-  <section class="card center"><p style="margin:0">Retrait à <b>Unorthodox Bakery</b>, 169 avenue de Wagram (Paris 17e), sur présentation de votre nom ou de votre numéro de commande.</p><p class="hint" style="margin:8px 0 0">Une question ? Écrivez-nous dans le groupe des parents.</p></section>`;
+  <section class="card center"><p style="margin:0">Retrait à <b>Unorthodox Bakery</b>, 169 avenue de Wagram (Paris 17e), sur présentation de votre nom ou de votre numéro de commande.</p><p style="margin:12px 0 0"><a class="map" href='https://www.google.com/maps/search/?api=1&amp;query=Unorthodox+Bakery+169+avenue+de+Wagram+75017+Paris' target="_blank" rel="noopener">Voir sur Google Maps</a></p><p class="hint" style="margin:8px 0 0">Une question ? Écrivez-nous dans le groupe des parents.</p></section>`;
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
