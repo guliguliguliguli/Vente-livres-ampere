@@ -261,11 +261,13 @@ function val() {
   else if (!cren) flag('#m2', 'Choisissez une heure indicative.', '#s2');
   const nom = $('#nom').value.trim();
   $('#nom').classList.toggle('bad', nom.length < 2);
-  if (nom.length < 2) flag('#m3', 'Indiquez le nom pour le retrait.', '#s3');
+  const msgs = [];
+  if (nom.length < 2) { msgs.push('Indiquez le nom pour le retrait.'); flag('#m3', '', '#s3'); }
   const em = $('#email').value.trim();
   const emOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em);
   $('#email').classList.toggle('bad', !emOk);
-  if (!emOk) flag('#m3', 'Indiquez une adresse email valide : la confirmation de commande y sera envoyée.', '#email');
+  if (!emOk) { msgs.push('Indiquez une adresse email valide : la confirmation de commande y sera envoyée.'); flag('#m3', '', '#email'); }
+  $('#m3').innerHTML = msgs.map(esc).join('<br>');
   if (!ok && first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
   return ok ? { nom, jour, creneau: cren } : null;
 }
