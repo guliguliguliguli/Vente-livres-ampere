@@ -97,7 +97,7 @@ section.card>h2{font-size:1.3rem;margin-bottom:4px}
 .dlg dt{color:var(--muted);font-weight:700}.dlg dd{margin:0;font-weight:700;word-break:break-word}
 .dlg .acts{display:flex;flex-direction:column;gap:10px;margin-top:14px}
 .dlg .acts button{flex:1}
-.go.alt{background:#fff;color:var(--fg);border:2px solid var(--line)}
+.go.ghost{background:#fff;color:var(--fg);border:2px solid var(--line)}
 .go{border:0;background:var(--accent);color:#fff;font-weight:800;border-radius:14px;padding:14px 20px;font-size:1.05rem;cursor:pointer;min-height:48px}
 .go:disabled{opacity:.6}
 .go.alt{background:#2A1A10}
@@ -279,7 +279,7 @@ $('#send').addEventListener('click', () => {
     <div class="card2"><div class="recap" style="margin:0"><b>Votre panier</b><ul>${lines}</ul><div class="t"><span>Total à payer</span><span>${eur.format(total())}</span></div></div></div>
     <div class="card2"><dl style="margin:0"><dt>Retrait</dt><dd>${esc(v.jour.charAt(0).toUpperCase() + v.jour.slice(1))}, vers ${esc(v.creneau)}</dd>
     <dt>Nom</dt><dd>${esc(v.nom)}</dd><dt>Email</dt><dd>${esc($('#email').value.trim())}</dd>${tel ? `<dt>Téléphone</dt><dd>${esc(tel)}</dd>` : ''}${rem ? `<dt>Commentaire</dt><dd>${esc(rem)}</dd>` : ''}</dl></div>
-    <div class="acts"><button class="go alt" type="button" id="ok">Confirmer ma commande</button><button class="go alt" type="button" id="back">Modifier ma commande</button></div>`;
+    <div class="acts"><button class="go" type="button" id="ok">Confirmer ma commande</button><button class="go ghost" type="button" id="back">Modifier ma commande</button></div>`;
   $('#ov').hidden = false; document.body.style.overflow = 'hidden'; $('#ov').scrollTop = 0; try { history.pushState({ ov: 1 }, ''); } catch (e) {}
   $('#back').addEventListener('click', closeOv);
   $('#ok').addEventListener('click', () => { closeOv(); doSend(v); });
