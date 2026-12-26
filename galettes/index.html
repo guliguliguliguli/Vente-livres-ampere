@@ -111,21 +111,21 @@ footer{max-width:640px;margin:8px auto 0;padding:0 16px;color:var(--muted);font-
 @keyframes sk{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){.skel{animation:none}}
 
-.cals{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:30em;margin:22px auto 0}
+.cals{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:26em;margin:24px auto 0}
 .cal{background:#fff;border-radius:14px;box-shadow:0 4px 12px rgba(42,26,16,.16);text-align:center;position:relative;margin-top:6px}
 .cal::before,.cal::after{content:"";position:absolute;top:-6px;width:9px;height:14px;border-radius:5px;background:#2A1A10;z-index:1}
 .cal::before{left:24%}.cal::after{right:24%}
-.cal .top{background:var(--accent);color:#fff;font-family:var(--f-display);font-weight:700;letter-spacing:.1em;font-size:.78rem;padding:9px 0 3px;border-radius:14px 14px 0 0;text-transform:uppercase}
+.cal .top{background:var(--accent);color:#fff;font-family:var(--f-display);font-weight:700;letter-spacing:.08em;font-size:1.15rem;padding:12px 0 6px;border-radius:14px 14px 0 0;text-transform:uppercase}
 .cal.gold .top{background:var(--gold);color:#2A1A10}
-.cal .d{font-family:var(--f-display);font-size:3rem;font-weight:800;line-height:1;padding-top:6px}
-.cal .w{font-weight:800;font-size:.9rem;text-transform:capitalize}
-.cal .s{color:var(--muted);font-size:.8rem;line-height:1.25;padding:3px 6px 11px}
+.cal .d{font-family:var(--f-display);font-size:3.4rem;font-weight:800;line-height:1;padding-top:6px}
+.cal .w{font-weight:800;font-size:1rem;text-transform:capitalize}
+.cal .s{color:var(--muted);font-size:.88rem;line-height:1.25;padding:3px 6px 11px}
 .cal .s b{color:var(--fg)}
-.cal.big{max-width:150px;margin:6px auto 12px}
+.cal.big{max-width:190px;margin:6px auto 12px}
 .where{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:16px auto 0;max-width:30em;font-size:.95rem;text-align:left}
 .map{display:inline-block;background:#2A1A10;color:#FFF8EE;text-decoration:none;font-weight:800;border-radius:999px;padding:8px 14px;white-space:nowrap}
 .paynote{max-width:30em;margin:10px auto 0;color:var(--muted);font-size:.93rem}
-@media(max-width:380px){.cal .d{font-size:2.4rem}.logos img.sch{width:104px;height:104px}}
+@media(max-width:380px){.cal .d{font-size:2.6rem}.cal .top{font-size:1rem}.logos img.sch{width:104px;height:104px}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -143,9 +143,8 @@ footer{max-width:640px;margin:8px auto 0;padding:0 16px;color:var(--muted);font-
     <p>Précommandez vos galettes à la crème d'amande, faites par Unorthodox Bakery, et retirez-les directement à la boulangerie.</p>
     <span class="give">🎁 10 % du prix reversés à l'association des parents d'élèves</span>
     <div class="cals" role="list">
-      <div class="cal" role="listitem"><div class="top">Décembre</div><div class="d">30</div><div class="w">mercredi</div><div class="s"><b>Dernier jour</b> pour commander</div></div>
-      <div class="cal gold" role="listitem"><div class="top">Janvier</div><div class="d">3</div><div class="w">dimanche</div><div class="s"><b>Retrait</b><br>dès 11h</div></div>
-      <div class="cal gold" role="listitem"><div class="top">Janvier</div><div class="d">4</div><div class="w">lundi</div><div class="s"><b>Retrait</b><br>dès 8h</div></div>
+      <div class="cal" role="listitem"><div class="top">Commande</div><div class="d">30</div><div class="w">décembre</div><div class="s">jusqu'au <b>mercredi</b>, minuit</div></div>
+      <div class="cal gold" role="listitem"><div class="top">Retrait</div><div class="d">3 ou 4</div><div class="w">janvier</div><div class="s"><b>dimanche</b> dès 11h<br><b>lundi</b> dès 8h</div></div>
     </div>
     <div class="where"><span>📍 <b>Unorthodox Bakery</b><br>169 avenue de Wagram, Paris 17e</span><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Unorthodox+Bakery+169+avenue+de+Wagram+75017+Paris" target="_blank" rel="noopener">Voir sur Google Maps</a></div>
     <p class="paynote">💳 Le paiement se fait en ligne sur la cagnotte de l'école, juste après votre commande.</p>
@@ -277,7 +276,7 @@ function confirmPage(j) {
   const lines = CFG.produits.filter(p => QTY[p.id] > 0).map(p => `<li>${QTY[p.id]} × galette ${p.parts} parts</li>`).join('');
   const tot = eur.format(j.total);
   const jp = String(j.jour).split(' ');
-  const tile = `<div class="cal gold big"><div class="top">${esc(jp[2] || '')}</div><div class="d">${esc(jp[1] || '')}</div><div class="w">${esc(jp[0] || '')}</div><div class="s">vers <b>${esc(j.creneau)}</b></div></div>`;
+  const tile = `<div class="cal gold big"><div class="top">Retrait</div><div class="d">${esc(jp[1] || '')}</div><div class="w">${esc(jp[0] || '')} ${esc(jp[2] || '')}</div><div class="s">vers <b>${esc(j.creneau)}</b></div></div>`;
   const pay = CFG.cagnotte
     ? `<p class="center" style="margin:14px 0 0"><a class="go" href="${esc(CFG.cagnotte)}" target="_blank" rel="noopener">Payer ${tot} sur la cagnotte →</a></p>`
     : `<div class="note">Le lien de paiement arrive très bientôt : notez bien votre numéro de commande.</div>`;
