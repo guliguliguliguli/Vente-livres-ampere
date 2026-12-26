@@ -85,6 +85,18 @@ section.card>h2{font-size:1.3rem;margin-bottom:4px}
 .bar .tot{flex:1}
 .bar .tot small{display:block;color:var(--muted);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 .bar .tot b{font-family:var(--f-display);font-size:1.7rem;font-weight:800}
+.ov{position:fixed;inset:0;background:rgba(42,26,16,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:0}
+.ov[hidden]{display:none}
+.dlg{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+@media(min-width:600px){.ov{align-items:center;padding:16px}.dlg{border-radius:22px}}
+.dlg h2{margin:0 0 4px;font-family:var(--f-display);font-size:1.4rem}
+.dlg .sub{color:var(--muted);margin:0 0 12px;font-size:.95rem}
+.dlg .recap{margin:8px 0}
+.dlg dl{margin:10px 0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.95rem}
+.dlg dt{color:var(--muted);font-weight:700}.dlg dd{margin:0;font-weight:700;word-break:break-word}
+.dlg .acts{display:flex;gap:10px;margin-top:14px}
+.dlg .acts button{flex:1}
+.go.alt{background:#fff;color:var(--fg);border:2px solid var(--line)}
 .go{border:0;background:var(--accent);color:#fff;font-weight:800;border-radius:14px;padding:14px 20px;font-size:1.05rem;cursor:pointer;min-height:48px}
 .go:disabled{opacity:.6}
 .go.alt{background:#2A1A10}
@@ -257,9 +269,26 @@ function val() {
   return ok ? { nom, jour, creneau: cren } : null;
 }
 
-$('#send').addEventListener('click', async () => {
+$('#send').addEventListener('click', () => {
   if (!CFG || !CFG.ouvert) return;
   const v = val(); if (!v) return;
+  const lines = CFG.produits.filter(p => QTY[p.id] > 0).map(p => `<li>${QTY[p.id]} × galette ${p.parts} parts <span style="float:right">${eur.format(QTY[p.id] * p.prix)}</span></li>`).join('');
+  const rem = $('#rem').value.trim(), tel = $('#tel').value.trim();
+  $('#dlg').innerHTML = `<h2 id="ovt">Vérifiez votre commande</h2><p class="sub">Rien n'est enregistré tant que vous n'avez pas confirmé.</p>
+    <div class="recap"><b>Votre panier</b><ul>${lines}</ul><div class="t"><span>Total à payer</span><span>${eur.format(total())}</span></div></div>
+    <dl><dt>Retrait</dt><dd>${esc(v.jour.charAt(0).toUpperCase() + v.jour.slice(1))}, vers ${esc(v.creneau)}</dd>
+    <dt>Nom</dt><dd>${esc(v.nom)}</dd><dt>Email</dt><dd>${esc($('#email').value.trim())}</dd>${tel ? `<dt>Téléphone</dt><dd>${esc(tel)}</dd>` : ''}${rem ? `<dt>Commentaire</dt><dd>${esc(rem)}</dd>` : ''}</dl>
+    <div class="acts"><button class="go alt" type="button" id="back">Modifier</button><button class="go" type="button" id="ok">Confirmer ma commande</button></div>`;
+  $('#ov').hidden = false; document.body.style.overflow = 'hidden';
+  $('#back').addEventListener('click', closeOv);
+  $('#ok').addEventListener('click', () => { closeOv(); doSend(v); });
+  $('#ok').focus();
+});
+function closeOv() { $('#ov').hidden = true; document.body.style.overflow = ''; }
+$('#ov').addEventListener('click', e => { if (e.target.id === 'ov') closeOv(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#ov').hidden) closeOv(); });
+
+async function doSend(v) {
   CID = CID || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2));
   const btn = $('#send'); btn.disabled = true; btn.textContent = 'Envoi…';
   try {
@@ -274,7 +303,7 @@ $('#send').addEventListener('click', async () => {
     $('#m3').textContent = 'Connexion impossible. Vérifiez votre réseau puis appuyez de nouveau sur « Commander » (votre commande ne sera pas enregistrée deux fois).';
     btn.disabled = false; btn.textContent = 'Commander';
   }
-});
+}
 
 function confirmPage(j) {
   bar.hidden = true;
@@ -323,5 +352,6 @@ function confirmPage(j) {
   }
 })();
 </script>
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovt"><div class="dlg" id="dlg"></div></div>
 </body>
 </html>
